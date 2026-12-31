@@ -1,0 +1,29 @@
+# Compares the contracts on X Layer with the ones in this repository.
+name: Deployed code
+
+on:
+  push:
+    branches: [main]
+    paths: ["contracts/**", ".github/workflows/deployed-code.yml"]
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: contracts
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.10.1
+      - run: forge build --skip test
+      - run: node check.mjs

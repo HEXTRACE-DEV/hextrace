@@ -1,0 +1,29 @@
+{
+  "name": "hextrace-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The site at hextrace.dev",
+  "homepage": "https://hextrace.dev",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev -p 5900",
+    "build": "next build",
+    "start": "next start -p 5900",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "viem": "2.58.10"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.43",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3"
+  }
+}

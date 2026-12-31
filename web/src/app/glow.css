@@ -1,0 +1,319 @@
+/* HEXTRACE · the dark-glow look. Loaded after the base styles: it relights them (light, colour, frames) and adds
+   the banner on the Coins page. ONE brand colour, gold, on neutral blacks and greys: gold means ours or
+   worth something to you (market cap, an open offer, the main button). Green and red only say up/down and buy/sell.
+   Nothing else gets a colour of its own; the coins' pictures bring the rest. */
+:root{
+  --ink:#060607;--ink-2:#0a0a0c;--card:#101012;--card-2:#18181b;--chip:#232327;
+  --line:rgba(255,255,255,.085);--line-2:rgba(255,255,255,.18);
+  --gold:#ffc21f;
+  /* who gets the fee: three greys, and gold for the part a visitor can earn */
+  --c-creator:#f3f1ec;--c-team:#a3a3ab;--c-burn:#64646d;--c-link:#ffc21f;
+  --up:#3fe39a;--down:#ff4f76;
+  /* the same colours as numbers, for light of any strength */
+  --rgb-gold:255,194,31;--rgb-up:63,227,154;--rgb-down:255,79,118;--rgb-paper:243,241,236;
+}
+
+/* ---------- the room: black, with one faint warm lamp far above */
+body{background:none}
+body::before{content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;background:radial-gradient(1200px 420px at 50% -18%,rgba(var(--rgb-gold),.07),transparent 70%)}
+
+/* ---------- colour in the text */
+.legend li{color:#d2d2d6}
+.trail-fee{color:var(--text)}
+.mile{fill:var(--gold)}
+[data-mc],.cp-stats div:nth-child(2) dd{color:var(--gold)}
+.warn{color:var(--gold)}
+:focus-visible{outline-color:var(--gold)}
+
+/* ---------- buttons: the filled ones look like lit metal and carry their own light. A gleam runs over them: by itself
+   every few seconds on the filled ones, and on every button when the mouse comes over it (transform only). */
+.btn{position:relative;overflow:hidden}
+.btn-gold{--g:var(--rgb-gold);background:linear-gradient(180deg,#ffe789,#ffc21f 46%,#ffa600)}
+.btn-up{--g:var(--rgb-up);background:linear-gradient(180deg,#9dffd0,#3fe39a 48%,#1fc47c)}
+.btn-down{--g:var(--rgb-down);background:linear-gradient(180deg,#ff94ac,#ff4f76 48%,#e8305a)}
+.btn-gold,.btn-up,.btn-down{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 16px -12px #000}
+.btn-line{border-color:var(--line-2);background:rgba(255,255,255,.025)}
+.btn::before,.btn::after,.tabs button::after,.cp-aff .copy::after,.shout-buy::after{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:42%;background:linear-gradient(90deg,transparent,rgba(255,255,255,var(--shine,.8)),transparent);transform:translateX(-170%) skewX(-20deg);pointer-events:none}
+.btn::before{display:none}
+.btn-line,.btn-soft,.btn-ghost,.shout-buy{--shine:.26}
+:is(.btn-gold,.btn-up,.btn-down):not([disabled],[aria-disabled="true"])::before{display:block;animation:shine 4.6s var(--ease-in-out) var(--d,0s) infinite}
+.cp-aff .copy::after{animation:shine 4.6s var(--ease-in-out) -.8s infinite}
+/* not all at the same moment */
+.btn-up{--d:-1.4s}.top-launch{--d:-3.6s}
+@keyframes shine{0%,58%{transform:translateX(-170%) skewX(-20deg)}92%,100%{transform:translateX(330%) skewX(-20deg)}}
+@media(hover:hover) and (pointer:fine){
+  .btn-gold:hover,.btn-up:hover,.btn-down:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 0 0 3px rgba(var(--g),.22),0 10px 16px -12px #000}
+  .btn-gold:hover{background:linear-gradient(180deg,#fff0ab,#ffcb3d 46%,#ffb01a)}
+  .btn-up:hover{background:linear-gradient(180deg,#b7ffdc,#57edaa 48%,#2bd189)}
+  .btn-down:hover{background:linear-gradient(180deg,#ffa9bc,#ff6587 48%,#f03f67)}
+  .btn-line:hover{border-color:rgba(var(--rgb-gold),.65);background:rgba(var(--rgb-gold),.08)}
+  :is(.btn,.tabs button[aria-selected="false"],.cp-aff .copy,.shout-buy):hover::after{transform:translateX(330%) skewX(-20deg);transition:transform 620ms var(--ease-out)}
+}
+
+/* ---------- top bar and tape */
+.top{background:rgba(6,6,7,.8);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3)}
+/* the mark stands off the bar: a dark edge under it, then its own light */
+.brand{gap:11px;margin-right:10px;font-size:21px;text-shadow:0 2px 0 rgba(0,0,0,.7)}
+.brand img{width:36px;height:36px;filter:drop-shadow(0 2px 0 #7a4700) drop-shadow(0 4px 5px rgba(0,0,0,.7)) drop-shadow(0 0 9px rgba(var(--rgb-gold),.35))}
+.top{height:74px}
+.nav{gap:4px}
+.nav a{padding:11px 15px;border-radius:12px;font-size:16.5px;font-weight:700;color:#d2d2d6}
+.nav a.is-on{color:var(--gold);background:rgba(var(--rgb-gold),.1);box-shadow:inset 0 0 0 1.5px rgba(var(--rgb-gold),.5)}
+.top .search,.top .net,.top .btn{height:46px;border-radius:13px}
+.search{border-color:var(--line-2);color:#a2a2a8}
+.search .ico{color:#a2a2a8}
+.search input{font-size:15.5px;text-overflow:ellipsis}
+.search input::placeholder{color:#8c8c93}
+.search:focus-within{border-color:rgba(var(--rgb-gold),.8);box-shadow:0 0 0 3px rgba(var(--rgb-gold),.16)}
+.net{border-color:var(--line-2);background:rgba(255,255,255,.04);font-size:15px;font-weight:700}
+.net-live{font-size:13px}
+.addr-s{display:none}
+.top .btn{padding:0 19px;font-size:16px;font-weight:800}
+.top .btn-line .addr{font-size:14px;font-weight:500}
+.top .top-connect{padding:0 15px}
+.net-live b{color:#b2b2b8}
+
+.tape{height:48px;background:rgba(10,10,12,.66)}
+.tape-label{color:var(--text)}
+.tape-label i{background:var(--up)}
+.tape-item{--t:var(--rgb-paper);height:30px;margin:0 5px;padding:0 13px 0 6px;border-radius:99px;border:1px solid var(--line-2);background:var(--card)}
+.tape-item+.tape-item{border-left:1px solid var(--line-2)}
+.tape-item[data-t="up"]{--t:var(--rgb-up)}.tape-item[data-t="down"]{--t:var(--rgb-down)}
+.tape-item[data-t="l"]{--t:var(--rgb-gold)}
+.tape-item>.art{border-radius:50%}
+.tape-item .to{color:rgb(var(--t))}
+.tape-item .who::before{display:none}
+.tape-item .who{color:rgb(var(--t));font-weight:700}
+
+/* ---------- tabs: neutral, the open one is gold */
+.tabs button{--t:var(--rgb-gold)}
+.tabs button{position:relative;overflow:hidden;--shine:.3}
+.tabs button[aria-selected="true"]{--shine:.8;background:linear-gradient(180deg,rgba(255,255,255,.5),transparent 52%),rgb(var(--t));border-color:rgb(var(--t));color:#141008;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.tabs button[aria-selected="true"]::after{animation:shine 4.6s var(--ease-in-out) -2.2s infinite}
+@media(hover:hover) and (pointer:fine){.tabs button[aria-selected="false"]:hover{border-color:rgba(255,255,255,.34)}}
+/* the bar over the coins: larger, brighter */
+.bar{gap:14px;margin:26px 0 18px}
+.bar .tabs{gap:9px}
+.bar .tabs button{height:46px;padding:0 20px;border:1.5px solid var(--line-2);background:rgba(255,255,255,.03);font-size:15.5px;font-weight:700;color:#d2d2d6}
+.bar .tabs button[aria-selected="true"]{border-color:transparent;background:linear-gradient(180deg,rgba(255,255,255,.5),transparent 52%),rgb(var(--t));color:#141008;font-weight:800;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.bar .legend{gap:17px;font-size:15px;font-weight:700}
+.bar .legend::before{color:#b2b2b8;font-weight:600}
+.bar .legend li{gap:7px}
+.bar .legend li::before{width:12px;height:12px;border-radius:4px}
+.bar .pick>button{height:46px;padding:0 16px;border:1.5px solid var(--line-2);border-radius:13px;background:rgba(255,255,255,.04);font-size:15.5px;color:#b2b2b8}
+.bar .view{padding:4px;border:1.5px solid var(--line-2);border-radius:13px;background:rgba(255,255,255,.04)}
+.bar .view button{width:40px;height:35px;border-radius:9px;color:#a2a2a8}
+.bar .view .ico{width:18px;height:18px}
+.bar .view button[aria-pressed="true"]{background:rgba(var(--rgb-gold),.2);color:var(--gold);box-shadow:inset 0 0 0 1px rgba(var(--rgb-gold),.5)}
+@media(hover:hover) and (pointer:fine){
+  .nav a:hover{color:#fff}
+  .nav a.is-on:hover{color:var(--gold)}
+  .bar .tabs button[aria-selected="false"]:hover{border-color:rgba(255,255,255,.36);background:rgba(255,255,255,.07);color:#fff}
+  .bar .pick>button:hover{border-color:rgba(var(--rgb-gold),.6)}
+}
+.seg button[aria-pressed="true"],.seg button[aria-selected="true"]{background:rgba(var(--rgb-gold),.16);color:var(--gold);box-shadow:inset 0 0 0 1px rgba(var(--rgb-gold),.3)}
+.view button[aria-pressed="true"]{color:var(--gold)}
+
+/* ---------- Shout beside the banner */
+.shouts{border-color:var(--line-2)}
+.shouts header a{color:var(--gold)}
+.shout-buy{position:relative;overflow:hidden;display:inline-flex;align-items:center;border-color:var(--line-2);color:var(--text)}
+@media(hover:hover) and (pointer:fine){.shout-buy:hover{border-color:rgba(var(--rgb-gold),.65);background:rgba(var(--rgb-gold),.08)}}
+.tag.earn{background:rgba(var(--rgb-gold),.14)}
+
+/* ---------- the banner: slides you can swipe; it moves on by itself */
+.bn{position:relative;min-width:0;border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--line-2);}
+.bn-track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.bn-track::-webkit-scrollbar{display:none}
+.bn-again{display:contents}
+.bn-slide{--t:var(--rgb-gold);position:relative;flex:0 0 100%;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,36%);gap:10px;min-height:306px;padding:22px 24px 54px;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;
+  background:radial-gradient(70% 120% at 86% 46%,rgba(var(--t),.26),transparent 70%),radial-gradient(60% 90% at 0% 0%,rgba(var(--t),.1),transparent 70%),linear-gradient(135deg,#151517,#0b0b0d)}
+.bn-text{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.bn-kicker{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:rgb(var(--t))}
+.bn-kicker i{width:8px;height:8px;border-radius:50%;background:currentColor;animation:beat 2.4s ease-in-out infinite}
+.bn-text h2{margin-top:10px;max-width:24ch;text-wrap:balance;font-size:clamp(26px,2.5vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.08}
+.bn-text>p:not([class]){margin-top:9px;max-width:54ch;font-size:15px;color:var(--muted)}
+.bn-live{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.bn-live b{color:rgb(var(--t));font-weight:800}
+.bn-stack{display:flex}
+.bn-stack span{width:30px;height:30px;border-radius:9px;overflow:hidden;border:2px solid #121214}
+.bn-stack span+span{margin-left:-9px}
+.bn-stack .art,.bn-stack img{width:100%;height:100%}
+.bn-stack.logos span{border-radius:50%;background:#121214}
+.bn-quote{margin-top:14px;max-width:52ch;padding:8px 12px;border-radius:4px 14px 14px 14px;background:rgba(20,20,22,.86);border:1px solid var(--line-2);font-size:14px;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bn-quote b{margin-right:7px}
+.bn-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:16px}
+/* a slide with a picture: the slide itself goes as dark as the picture's empty side, so no edge shows between them.
+   The picture moves slowly towards you and its light breathes (transform and opacity only). */
+.bn-slide:has(.bn-pic){background:#060607}
+.bn-pic{position:absolute;right:0;top:0;bottom:0;width:60%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%);mask-image:linear-gradient(90deg,transparent,#000 38%)}
+.bn-pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:100% 40%;transform-origin:70% 60%;animation:picnear 9s ease-in-out infinite alternate}
+.bn-pic::after{content:"";position:absolute;inset:0;background:radial-gradient(42% 62% at 68% 46%,rgba(var(--t),.12),transparent 72%);animation:piclight 4s ease-in-out infinite alternate}
+@media(min-width:761px) and (max-width:1480px){.bn-slide:has(.bn-pic) h2{max-width:18ch}.bn-slide:has(.bn-pic) .bn-text>p:not([class]){max-width:44ch}}
+@keyframes picnear{from{transform:scale(1)}to{transform:scale(1.05)}}
+@keyframes piclight{from{opacity:.1}to{opacity:1}}
+
+/* the busiest coin */
+/* the picture stands whole at the right, on black like itself; the fee panel is to the right of its columns */
+.bn-hot{grid-template-columns:auto minmax(0,1fr) auto;gap:22px;background:#050505}
+.bn-slide.bn-hot:has(.bn-pic){background:#020202}
+.bn-hot .bn-pic{left:auto;right:248px;width:auto;aspect-ratio:2000/857;-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 62%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent 30%,#000 62%,#000 95%,transparent)}
+.bn-hot .bn-pic img{object-position:50% 50%;transform-origin:80% 100%}
+.bn-hot .bn-pic::after{content:none}
+.bn-hot:has(.bn-pic) .bn-text{max-width:calc(100% - 286px)}
+/* not wide enough for the words, the columns and the fee panel: the panel goes, the button to the fee trail stays */
+@media(min-width:761px) and (max-width:1700px){.bn-hot:has(.bn-pic){grid-template-columns:auto minmax(0,1fr)}.bn-hot:has(.bn-pic) .bn-trail{display:none}.bn-hot .bn-pic{right:0}.bn-hot:has(.bn-pic) .bn-text{max-width:calc(100% - clamp(274px,21vw,294px))}}
+.bn-coin{position:relative;align-self:start;width:clamp(150px,13.5vw,214px);aspect-ratio:1;border-radius:18px;padding:5px;background:linear-gradient(150deg,#ffe58c,#e2a01a 18%,#7d4f06 42%,#e2a01a 58%,#ffe58c 72%,#e2a01a 84%,#7d4f06);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 18px 22px -14px #000}
+.bn-coin .art{width:100%;height:100%;border-radius:13px}
+.bn-hot h2{display:flex;align-items:center;gap:10px;max-width:none}
+.bn-hot h2>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bn-hot .sym{background:rgba(var(--t),.14);color:rgb(var(--t))}
+.bn-hot .mile{width:22px;height:22px}
+.bn-stats{display:flex;gap:22px;margin-top:14px}
+.bn-stats dt{font-size:12.5px;color:var(--faint)}
+.bn-stats dd{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.bn-stats div:first-child dd{color:var(--gold)}
+.bn-hot .spark{flex:1;width:100%;min-height:34px;max-height:64px;margin-top:8px}
+.bn-trail{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;align-self:start;gap:12px;width:244px;padding:16px 16px 18px;border-radius:16px;background:linear-gradient(180deg,#1b1b1e,#111113);border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 16px 22px -14px #000}
+.bn-trail .ring-mid span,.bn-trail .paid p,.bn-trail .paid li span i{color:var(--faint)}
+.bn-trail .ring{animation:ringin 600ms var(--ease-out) 160ms both}
+.bn-trail .paid-nil{color:var(--muted)}
+
+/* dots (the open one fills while its slide is shown) and arrows */
+.bn-nav{position:absolute;left:24px;right:20px;bottom:16px;z-index:2;display:flex;align-items:center;gap:7px;pointer-events:none}
+.bn-nav button{pointer-events:auto}
+.bn-dot{position:relative;width:22px;height:22px}
+.bn-dot::before{content:"";position:absolute;left:7px;right:7px;top:7px;height:8px;border-radius:99px;background:rgba(255,255,255,.28);transition:left 260ms var(--ease-out),right 260ms var(--ease-out),background-color 200ms ease}
+.bn-dot[aria-current="true"]{width:44px}
+.bn-dot[aria-current="true"]::before{left:2px;right:2px;background:rgba(255,255,255,.2)}
+.bn-dot i{position:absolute;left:2px;right:2px;top:7px;height:8px;border-radius:99px;background:var(--text);transform-origin:left;transform:scaleX(0);opacity:0}
+.bn-dot[aria-current="true"] i{opacity:1;animation:bnfill 7s linear both}
+.bn[data-hold] .bn-dot i{animation-play-state:paused}
+@keyframes bnfill{to{transform:scaleX(1)}}
+.bn-arrow{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(9,9,10,.6);border:1px solid var(--line-2);color:var(--muted);transition:transform 140ms var(--ease-out),color 150ms ease,border-color 150ms ease}
+.bn-prev{margin-left:auto}
+.bn-prev .ico{transform:rotate(180deg)}
+.bn-arrow:active{transform:scale(.94)}
+@media(hover:hover) and (pointer:fine){.bn-arrow:hover{color:var(--text);border-color:rgba(255,255,255,.4)}}
+
+/* a neon sign: a white-hot tube with coloured light around it, and its reflection */
+.neon{position:relative;z-index:0;align-self:center;justify-self:center;width:min(100%,360px)}
+.neon svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 5px rgba(var(--t),.95)) drop-shadow(0 0 24px rgba(var(--t),.7))}
+.neon path,.neon circle{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.neon .tg{stroke:rgb(var(--t));stroke-width:5.5}
+.neon .tc{stroke:#fff;stroke-width:1.7;opacity:.9}
+.neon .dim .tg{stroke-width:3;opacity:.55}
+.neon .dim .tc{opacity:.35}
+.neon .glyph{animation:flicker 6.5s linear infinite}
+.neon .sat{transform-box:fill-box;transform-origin:center;animation:float 7s ease-in-out infinite alternate}
+.neon .sat.b{animation-duration:9s;animation-delay:-3s}.neon .sat.c{animation-duration:11s;animation-delay:-6s}
+.neon-echo{position:absolute;left:0;right:0;top:86%;transform:scaleY(-1);opacity:.22;-webkit-mask-image:linear-gradient(0deg,#000,transparent 62%);mask-image:linear-gradient(0deg,#000,transparent 62%);pointer-events:none}
+.neon-echo svg{filter:blur(2px) drop-shadow(0 0 14px rgba(var(--t),.8))}
+@keyframes flicker{0%,91%,95%,98%,100%{opacity:1}92.5%{opacity:.45}96.5%{opacity:.7}}
+@keyframes float{from{transform:translateY(-6px) rotate(-8deg)}to{transform:translateY(7px) rotate(10deg)}}
+
+/* ---------- board: as many coins side by side as fit (base.css), four rows a page */
+.board-wrap{scroll-margin-top:92px}
+.cp-side,.lp-side,.sp-side{top:90px}
+.coin{isolation:isolate}
+.coin::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:23px;background:var(--face)}
+[data-view="rows"] .coin::before{display:none}
+.coin{box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 16px 20px -16px #000}
+.coin-head .aff-tag{display:none;flex:none;white-space:nowrap}
+.pages{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:20px;font-size:14px;color:var(--muted)}
+.pages b{color:var(--gold)}
+.pages .ico{width:14px;height:14px}
+.pages-prev .ico{transform:rotate(180deg)}
+/* a coin whose affiliate offer is open: a gold frame with a light running round it; its tab hangs from that frame */
+.coin.coin-aff{border-color:transparent}
+.coin-ring{position:absolute;inset:-3px;z-index:-2;border-radius:26px;overflow:hidden;pointer-events:none}
+.coin-ring::before{content:"";position:absolute;left:50%;top:50%;width:240%;aspect-ratio:1;margin:-120% 0 0 -120%;background:conic-gradient(from 0deg,#a97408 0 58%,rgb(var(--rgb-gold)) 76%,#fff3c4 82%,rgb(var(--rgb-gold)) 88%,#a97408 100%);animation:spin 5.5s linear infinite}
+.coin-tab.aff{height:35px;padding:0 7px;align-items:flex-start}
+.coin-tab.aff>b{position:relative;z-index:1;display:flex;align-items:center;gap:7px;height:37px;margin-top:-8px;padding:6px 3px 0;background:linear-gradient(180deg,#ffdf70,#ffb915);color:#1f1500;font-weight:800}
+.coin-tab.aff em{font-style:normal;font-weight:700;color:#6a4700}
+[data-view="rows"] .coin-ring{display:none}
+[data-view="rows"] .coin-head .aff-tag{display:inline}
+[data-view="rows"] .coin.coin-aff{box-shadow:inset 3px 0 0 var(--gold)}
+
+@media(max-width:1520px){
+  .net-live{display:none}.search{min-width:0}
+  .bar .tabs button{height:43px;padding:0 15px;font-size:14.5px}
+  .bar .legend{gap:12px;font-size:14px}
+  .bar .pick>button{height:43px;padding:0 13px;font-size:14.5px}
+  .bar .view button{width:36px;height:32px}
+}
+@media(max-width:1340px){
+  .net-name{display:none}
+  .nav-docs{display:none}
+  .brand{font-size:19px}
+  .nav{gap:2px}
+  .nav a{padding:10px 11px;font-size:15.5px}
+  .top .btn{padding:0 15px;font-size:15px}
+  .bar .legend{order:3;flex:1 0 100%;margin:0}
+  .bar .pick{margin-left:auto}
+}
+/* a narrow top bar leaves the search little room: while you type in it, it takes the whole bar */
+@media(min-width:761px) and (max-width:1100px){.net{display:none}.top{gap:9px}.brand{margin-right:2px;gap:8px;font-size:17px}.brand img{width:31px;height:31px}.nav a{padding:9px 8px;font-size:15px}.top .btn{padding:0 12px;font-size:14.5px}.top .btn-line .addr{font-size:12.5px}.search:focus-within{position:absolute;left:var(--pad);right:var(--pad);z-index:5;max-width:none;margin:0;background:var(--card-2)}}
+@media(max-width:1239px){.bn-trail{display:none}.bn-hot{grid-template-columns:auto minmax(0,1fr)}}
+@media(max-width:760px){
+  .top{position:relative;height:auto}
+  .brand{margin-right:auto;gap:7px;font-size:16.5px;letter-spacing:.03em}
+  .brand img{width:30px;height:30px}
+  .top .search,.top .net,.top .btn{height:43px}
+  .top .btn{padding:0 12px}
+  .top .btn-line .addr{display:none;font-size:12.5px}
+  .top .btn-line .addr-s{display:inline}
+  /* first line: the name, the wallet and, on the far right, Launch. Second line: the search and the network */
+  .top{gap:10px 8px}
+  .top .acct-dot{display:none}
+  .top .acct,.top>.top-connect{order:1}
+  .top .top-launch{order:2;gap:5px;padding:0 13px 0 10px}
+  .top .search{order:3;flex:1 0 calc(100% - 51px)}
+  .top .net{order:4;width:43px;padding:0;justify-content:center}
+  .bar{gap:12px;margin:20px 0 14px}
+  .bar .tabs{margin:0 calc(var(--pad)*-1);padding:0 var(--pad)}
+  .bar .pick{margin-left:0}
+  .bar .legend{justify-content:space-between;gap:8px;font-size:13.5px}
+  .tape{height:44px}
+  .coin-tab.aff{height:31px}
+  .coin-tab.aff>b{height:31px;margin-top:-5.6px;padding-top:4px;font-size:11.5px}
+  .coin-tab.aff em{display:none}
+  .bn{border-radius:18px}
+  .bn-slide{grid-template-columns:minmax(0,1fr);min-height:0;padding:16px 16px 48px}
+  .bn-slide>.neon{position:absolute;right:-34px;top:-8px;width:190px;opacity:.5}
+  .bn-slide>.neon .neon-echo{display:none}
+  /* phone: the whole picture on top, the headline in its empty left half, the rest below */
+  .bn-pic{left:0;right:0;bottom:auto;width:auto;aspect-ratio:16/9;-webkit-mask-image:linear-gradient(180deg,#000 74%,transparent);mask-image:linear-gradient(180deg,#000 74%,transparent)}
+  .bn-text h2{font-size:25px;max-width:16ch}
+  .bn-text>p:not([class]){font-size:14px}
+  .bn-slide:has(.bn-pic) h2{max-width:47%;min-height:116px;font-size:23px;text-wrap:wrap}
+  .bn-slide:has(.bn-pic) .bn-stack,.bn-slide:has(.bn-pic) .bn-act .btn-line{display:none}
+  .bn-hot{grid-template-columns:84px minmax(0,1fr);gap:4px 14px}
+  .bn-hot .bn-text{display:contents}
+  .bn-hot .bn-text>*{position:relative}
+  .bn-hot .bn-pic{left:auto;right:0;top:0;bottom:auto;width:auto;height:126px;aspect-ratio:2000/857;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 92%);mask-image:linear-gradient(180deg,#000 55%,transparent 92%)}
+  .bn-slide.bn-hot:has(.bn-pic) h2{max-width:none;min-height:0;font-size:25px}
+  .bn-slide.bn-hot:has(.bn-pic) .bn-act .btn-line{display:inline-flex}
+  .bn-coin{grid-row:1/span 2;width:84px;border-radius:14px;padding:2px}
+  .bn-coin .art{border-radius:12px}
+  .bn-hot .bn-kicker,.bn-hot h2{grid-column:2;margin-top:0}
+  .bn-hot .bn-text>p:not([class]),.bn-stats,.bn-hot .spark,.bn-hot .bn-act{grid-column:1/-1}
+  .bn-hot .bn-text>p:not([class]){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .bn-stats{justify-content:space-between;gap:10px;margin-top:10px}
+  .bn-stats dd{font-size:16.5px}
+  .bn-hot .spark{height:40px}
+  .bn-act{padding-top:12px}
+  .bn-act .btn{flex:1}
+  .bn-nav{left:14px;right:14px;bottom:12px;justify-content:center}
+  .bn-arrow{display:none}
+  .dock{background:rgba(8,8,9,.94);border-top-color:var(--line-2)}
+  .dock a.is-on{color:var(--gold)}
+}
+@media(prefers-reduced-motion:reduce){
+  .bn-kicker i,.neon .glyph,.neon .sat,.bn-pic img,.bn-pic::after,.coin-ring::before,.bn-trail .ring{animation:none}
+  .bn-dot[aria-current="true"] i{animation:none;transform:scaleX(1)}
+  .btn::before,.btn::after,.tabs button::after,.cp-aff .copy::after,.shout-buy::after{display:none!important}
+}
+/* small phones: the first line still has to hold the name, the wallet and Launch */
+@media(max-width:374px){.top .brand{font-size:14.5px;gap:6px}.top .brand img{width:27px;height:27px}.top .btn{font-size:14px}.top .btn-line .addr-s{font-size:11.5px}}
+@media(max-width:339px){.top .brand span{display:none}}

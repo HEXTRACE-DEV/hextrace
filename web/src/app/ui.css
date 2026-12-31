@@ -1,0 +1,146 @@
+/* HEXTRACE · shared pieces and the motion they use. Only transform and opacity move; colours fade. */
+:root{--ease-in-out:cubic-bezier(.77,0,.175,1);--ease-drawer:cubic-bezier(.32,.72,0,1)}
+.art{object-fit:cover;display:block}
+.art-none{background:var(--card-2);fill:none;stroke:var(--faint);stroke-width:1.5;stroke-linejoin:round}
+.plogo{flex:none;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+.plogo-none{fill:none;stroke:var(--faint);stroke-width:1.5;stroke-dasharray:2.5 2.5;box-shadow:none}
+.feature .plogo{box-shadow:0 0 0 1px rgba(23,21,15,.18)}
+.xlink{text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
+@media(hover:hover) and (pointer:fine){.xlink:hover{text-decoration-color:currentColor}}
+
+/* a number that just moved */
+.tick{display:inline-block;transition:color 700ms ease}
+.tick[data-moved="up"]{color:var(--up);transition-duration:80ms}
+.tick[data-moved="down"]{color:var(--down);transition-duration:80ms}
+.net-live .tick[data-moved]{color:inherit}
+.net-live i{animation:beat 2.4s ease-in-out infinite}
+
+/* loading shapes */
+.bone{display:inline-block;vertical-align:middle;background:var(--chip);animation:bone 1.2s ease-in-out infinite alternate}
+@keyframes bone{to{opacity:.45}}
+.spin{display:inline-block;width:15px;height:15px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .55s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* every page enters once: a short rise. Its parts do not enter again on their own. */
+.page>*{animation:rise 420ms var(--ease-out) both}
+.page>*:nth-child(2){animation-delay:60ms}
+.page>*:nth-child(3){animation-delay:110ms}
+.page>*:nth-child(n+4){animation-delay:150ms}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+
+/* buttons */
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.btn-wide{width:100%;height:48px;font-size:16px;border-radius:13px}
+.btn-up{background:var(--up);color:#062514}
+.btn-down{background:var(--down);color:#2b060e}
+.btn-soft{background:var(--chip);color:var(--text)}
+.btn-sm{height:34px;padding:0 12px;font-size:13.5px;border-radius:9px}
+@media(hover:hover) and (pointer:fine){.btn-up:hover{background:#74dba7}.btn-down:hover{background:#f46a84}.btn-soft:hover{background:#2c2c31}}
+
+/* copy: the icon turns into a tick */
+.copy{display:inline-flex;align-items:center;gap:7px;color:var(--muted);transition:color 150ms ease,transform 140ms var(--ease-out)}
+.copy:active{transform:scale(.97)}
+.copy-ico{position:relative;width:15px;height:15px}
+.copy-ico .ico{position:absolute;inset:0;width:15px;height:15px;transition:opacity 160ms ease,transform 160ms var(--ease-out)}
+.copy-ico .ico:last-child{opacity:0;transform:scale(.6);color:var(--up)}
+.copy[data-done] .copy-ico .ico:first-child{opacity:0;transform:scale(.6)}
+.copy[data-done] .copy-ico .ico:last-child{opacity:1;transform:none}
+@media(hover:hover) and (pointer:fine){.copy:hover{color:var(--text)}}
+
+/* menus */
+.pick-menu button{transition:background-color 120ms ease}
+.pick-menu button span{flex:1}
+.pick-menu button :is(.any,.duo){flex:none}
+.pick-menu button em{font-style:normal;font-size:12px;font-weight:500;color:var(--faint)}
+.pick-menu button[disabled]{opacity:.4;pointer-events:none}
+.pick-menu .plogo{width:18px;height:18px}
+.pick-wide .pick-menu{left:0;right:0;max-height:300px;overflow-y:auto;transform-origin:top center}
+.pick-wide>button{width:100%;height:46px;border-radius:12px;background:var(--ink-2)}
+.pick-wide>button b{flex:1;text-align:left;font-size:15px}
+.pick-wide>button .plogo{width:22px;height:22px}
+
+/* account button and its menu */
+.acct{position:relative}
+.acct-dot{width:8px;height:8px;border-radius:50%;background:var(--up)}
+.top-connect .addr{font-size:12px}
+.acct-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:236px;padding:8px;border-radius:14px;background:var(--card-2);border:1px solid var(--line-2);box-shadow:0 18px 40px rgba(0,0,0,.55);transform-origin:top right;opacity:0;transform:scale(.97);visibility:hidden;transition:opacity 130ms ease,transform 130ms var(--ease-out),visibility 0s 130ms}
+.acct[data-open] .acct-menu{opacity:1;transform:none;visibility:visible;transition:opacity 170ms ease,transform 170ms var(--ease-out),visibility 0s}
+.acct-menu p{padding:4px 8px 0;font-size:12px;color:var(--faint)}
+.acct-menu .copy{width:100%;justify-content:space-between;padding:6px 8px 10px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.acct-menu a,.acct-menu>button{display:flex;align-items:center;gap:9px;width:100%;height:38px;padding:0 8px;border-radius:9px;font-size:14px;font-weight:600;transition:background-color 120ms ease}
+@media(hover:hover) and (pointer:fine){.acct-menu a:hover,.acct-menu>button:hover{background:var(--chip)}}
+
+.tape-none{padding:0 18px;font-size:13px;color:var(--faint);white-space:nowrap}
+.tape-item .to.up{color:var(--up)}.tape-item .to.down{color:var(--down)}
+
+/* wallet list (a centred sheet; on phones it comes up from the bottom) */
+.veil{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(5,5,6,.66);opacity:0;transition:opacity 150ms ease}
+.veil[data-open]{opacity:1;transition-duration:200ms}
+.sheet{width:min(420px,100%);padding:18px;border-radius:20px;background:var(--card);border:1px solid var(--line-2);box-shadow:0 30px 80px rgba(0,0,0,.6);opacity:0;transform:scale(.96);transition:opacity 150ms ease,transform 150ms var(--ease-out)}
+.veil[data-open] .sheet{opacity:1;transform:none;transition-duration:220ms}
+.sheet header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.sheet h2{font-size:19px;font-weight:800}
+.sheet-x{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:var(--muted);transition:background-color 120ms ease,transform 140ms var(--ease-out)}
+.sheet-x:active{transform:scale(.95)}
+.sheet-note{margin-bottom:10px;padding:9px 11px;border-radius:10px;background:rgba(233,183,95,.1);color:var(--gold);font-size:13px;font-weight:600}
+.wallets{display:flex;flex-direction:column;gap:6px;max-height:min(56vh,430px);overflow-y:auto}
+.wallets button{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:13px;background:var(--ink-2);border:1px solid var(--line);text-align:left;transition:border-color 140ms ease,background-color 140ms ease,transform 140ms var(--ease-out)}
+.wallets button:active{transform:scale(.985)}
+.wallets button[disabled]{opacity:.6}
+.wallets img{border-radius:8px}
+.wallet-none{width:30px;height:30px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linejoin:round}
+.wallets span{flex:1;display:flex;flex-direction:column;min-width:0}
+.wallets b{font-weight:700}
+.wallets em{font-style:normal;font-size:12px;color:var(--faint)}
+.wallets .ico{color:var(--faint)}
+.sheet-empty p{font-size:14px;color:var(--muted)}
+.sheet-empty ul{display:flex;gap:14px;margin-top:10px}
+.sheet-empty li{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600}
+.sheet-foot{margin-top:12px;font-size:12.5px;color:var(--faint)}
+@media(hover:hover) and (pointer:fine){.wallets button:hover{border-color:var(--line-2);background:var(--card-2)}.sheet-x:hover{background:var(--chip)}}
+@media(max-width:760px){
+  .veil{place-items:end center;padding:0}
+  .sheet{width:100%;border-radius:22px 22px 0 0;border-bottom:0;padding-bottom:calc(18px + env(safe-area-inset-bottom));opacity:1;transform:translateY(100%);transition:transform 200ms var(--ease-drawer)}
+  .veil[data-open] .sheet{transform:none;transition-duration:380ms}
+}
+
+/* notices: they rise from the corner; a newer one pushes the older up */
+.toasts{position:fixed;right:18px;bottom:18px;z-index:70;display:flex;flex-direction:column;gap:8px;width:min(360px,calc(100vw - 36px));pointer-events:none}
+.toast{display:flex;align-items:flex-start;gap:11px;padding:12px 13px;border-radius:14px;background:var(--card-2);border:1px solid var(--line-2);box-shadow:0 18px 44px rgba(0,0,0,.55);pointer-events:auto;transition:opacity 400ms ease,transform 400ms ease}
+@starting-style{.toast{opacity:0;transform:translateY(100%)}}
+.toast-mark{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--chip);color:var(--muted)}
+.toast[data-kind="ok"] .toast-mark{background:rgba(94,207,150,.16);color:var(--up)}
+.toast[data-kind="fail"] .toast-mark{background:rgba(240,80,110,.16);color:var(--down)}
+.toast[data-kind="wallet"] .toast-mark,.toast[data-kind="pending"] .toast-mark{color:var(--gold)}
+.toast>div{flex:1;min-width:0}
+.toast b{display:block;font-size:14px;font-weight:700}
+.toast p{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.toast a,.toast>button{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;color:var(--faint)}
+@media(hover:hover) and (pointer:fine){.toast a:hover,.toast>button:hover{color:var(--text);background:var(--chip)}}
+@media(max-width:760px){.toasts{right:10px;left:10px;bottom:calc(76px + env(safe-area-inset-bottom));width:auto}}
+
+/* fee ring: the segments glide when the split changes */
+.ring-base{stroke:rgba(128,128,128,.16)}
+.ring-seg{stroke:var(--k);transition:stroke-dasharray 320ms var(--ease-out),stroke-dashoffset 320ms var(--ease-out),opacity 200ms ease}
+.trail-bar i{flex:0 0 0;transition:flex-grow 320ms var(--ease-out)}
+
+/* small shared text */
+.h-page{font-size:clamp(26px,2.6vw,36px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.sub{margin-top:6px;max-width:62ch;color:var(--muted)}
+.card{border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.note{font-size:13px;color:var(--faint)}
+.warn{color:var(--gold)}
+.seg{display:inline-flex;padding:3px;border-radius:12px;background:var(--ink-2);border:1px solid var(--line)}
+.seg button{height:34px;padding:0 14px;border-radius:9px;font-size:14px;font-weight:700;color:var(--muted);transition:background-color 150ms ease,color 150ms ease,transform 140ms var(--ease-out)}
+.seg button:active{transform:scale(.97)}
+.seg button[aria-pressed="true"],.seg button[aria-selected="true"]{background:var(--chip);color:var(--text)}
+
+@media(prefers-reduced-motion:reduce){
+  .page>*{animation:fade 200ms ease both;animation-delay:0s!important}
+  @keyframes fade{from{opacity:0}}
+  .sheet,.veil[data-open] .sheet{transform:none}
+  .toast{transition:opacity 200ms ease}
+  @starting-style{.toast{transform:none}}
+  .ring-seg,.trail-bar i,.copy-ico .ico{transition:none}
+  .bone,.net-live i{animation:none}
+}
