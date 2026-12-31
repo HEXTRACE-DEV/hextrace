@@ -1,9 +1,7 @@
 # Reporting a problem
 
-If you found a way to lose, lock or take money that is not yours, tell us before you tell anyone else:
-
-- write to [info@hextrace.dev](mailto:info@hextrace.dev), or
-- use **Report a vulnerability** in the Security tab of this repository.
+If you found a way to lose, lock or take money that is not yours, write to
+[info@hextrace.dev](mailto:info@hextrace.dev) before you tell anyone else. Please do not open a public issue for it.
 
 Say which contract or page it is and how to repeat it. A small Foundry test helps the most. Please do not try it on coins
 that belong to other people.
